@@ -1,0 +1,146 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String?
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ownedBoards  Board[]        @relation("BoardOwner")
+  boardMembers BoardMember[]
+  notes        Note[]
+  activityLogs ActivityLog[]
+
+  @@map("users")
+}
+
+model Board {
+  id         String   @id @default(cuid())
+  title      String
+  background String   @default("#FFFFFF")
+  isPublic   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  ownerId String
+  owner   User   @relation("BoardOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+
+  members      BoardMember[]
+  notes        Note[]
+  labels       Label[]
+  activityLogs ActivityLog[]
+
+  @@index([ownerId])
+  @@map("boards")
+}
+
+model BoardMember {
+  id      String @id @default(cuid())
+  role    String // "owner" | "editor" | "viewer"
+  addedAt DateTime @default(now())
+
+  userId  String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  boardId String
+  board   Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, boardId])
+  @@index([boardId])
+  @@index([userId])
+  @@index([boardId, userId, role])
+  @@map("board_members")
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  type      String   @default("sticky") // "sticky" | "doc"
+  title     String?
+  content   String   @default("")
+  x         Float    @default(0)
+  y         Float    @default(0)
+  width     Float    @default(200)
+  height    Float    @default(200)
+  color     String   @default("#FFF9C4")
+  isLocked  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  boardId  String
+  board    Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  labels      NoteLabel[]
+  attachments Attachment[]
+
+  @@index([boardId])
+  @@index([authorId])
+  @@map("notes")
+}
+
+model Label {
+  id    String @id @default(cuid())
+  name  String
+  color String @default("#FFF9C4")
+
+  boardId String
+  board   Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+
+  notes NoteLabel[]
+
+  @@index([boardId])
+  @@map("labels")
+}
+
+model NoteLabel {
+  noteId  String
+  note    Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  labelId String
+  label   Label  @relation(fields: [labelId], references: [id], onDelete: Cascade)
+
+  @@id([noteId, labelId])
+  @@map("note_labels")
+}
+
+model Attachment {
+  id        String   @id @default(cuid())
+  url       String
+  mime      String
+  size      Int
+  createdAt DateTime @default(now())
+
+  noteId String
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@index([noteId])
+  @@map("attachments")
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  type      String   // "board.created", "note.created", "member.added", etc.
+  payload   String   @default("{}") // JSON string
+  createdAt DateTime @default(now())
+
+  boardId String
+  board   Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  userId  String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([boardId])
+  @@index([userId])
+  @@map("activity_logs")
+}

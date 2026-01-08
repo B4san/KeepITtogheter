@@ -96,16 +96,16 @@ export default function BoardsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white shadow-sm border-b">
+    <div className="min-h-screen">
+      <nav className="glass-navbar">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <h1 className="text-2xl font-bold text-blue-600">KeepITtogheter</h1>
+            <h1 className="text-xl font-bold text-primary">KeepITtogheter</h1>
             <div className="flex items-center gap-4">
-              <span className="text-gray-700">{user?.name}</span>
+              <span className="text-sm text-foreground/60 font-medium">{user?.name}</span>
               <button
                 onClick={handleLogout}
-                className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900"
+                className="px-4 py-2 text-sm font-semibold text-red-500 hover:text-red-600"
               >
                 Cerrar sesión
               </button>
@@ -114,22 +114,22 @@ export default function BoardsPage() {
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold mb-4">Mis tableros</h2>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="mb-10">
+          <h2 className="text-4xl font-bold mb-6 tracking-tight text-primary">Mis tableros</h2>
           
-          <form onSubmit={handleCreateBoard} className="flex gap-2 max-w-md">
+          <form onSubmit={handleCreateBoard} className="flex gap-3 max-w-xl">
             <input
               type="text"
               value={newBoardTitle}
               onChange={(e) => setNewBoardTitle(e.target.value)}
               placeholder="Nombre del nuevo tablero"
-              className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="flex-1 px-6 py-3 rounded-full border border-black/5 dark:border-white/10 bg-white/50 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-medium"
             />
             <button
               type="submit"
               disabled={creating || !newBoardTitle.trim()}
-              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-8 py-3 bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-all font-bold shadow-lg shadow-primary/20 disabled:opacity-50"
             >
               {creating ? 'Creando...' : 'Crear'}
             </button>
@@ -137,28 +137,28 @@ export default function BoardsPage() {
         </div>
 
         {boards.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-gray-500 text-lg mb-4">
+          <div className="text-center py-20 glass-card rounded-3xl">
+            <p className="text-foreground/40 text-lg mb-2 font-medium">
               Aún no tienes tableros
             </p>
-            <p className="text-gray-400">
-              Crea tu primer tablero para comenzar a organizar tus ideas
+            <p className="text-foreground/30 text-sm">
+              Crea tu primer tablero para comenzar a organizar tus ideas con estilo
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {boards.map((board) => (
               <Link
                 key={board.id}
                 href={`/boards/${board.id}`}
-                className="block p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200"
+                className="group p-8 glass-card rounded-3xl hover:scale-[1.02] transition-all hover:bg-white/80 active:scale-95"
               >
                 <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-semibold text-gray-900 truncate">
+                  <h3 className="text-xl font-bold group-hover:text-primary transition-colors truncate">
                     {board.title}
                   </h3>
                 </div>
-                <div className="text-sm text-gray-500 space-y-1">
+                <div className="text-sm text-foreground/50 space-y-1 font-medium">
                   <p>{board._count.notes} notas</p>
                   <p>Por {board.owner.name}</p>
                   <p>

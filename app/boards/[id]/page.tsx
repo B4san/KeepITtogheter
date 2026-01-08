@@ -217,15 +217,15 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <nav className="bg-white shadow-sm border-b sticky top-0 z-50">
+    <div className="min-h-screen">
+      <nav className="glass-navbar border-b border-white/20">
         <div className="px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-14">
-            <div className="flex items-center gap-4">
-              <Link href="/boards" className="text-gray-600 hover:text-gray-900">
-                ← Volver
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center gap-6">
+              <Link href="/boards" className="text-foreground/60 hover:text-primary transition-colors font-medium text-sm flex items-center gap-1">
+                <span>←</span> Volver
               </Link>
-              <h1 className="text-xl font-semibold">{board.title}</h1>
+              <h1 className="text-lg font-bold tracking-tight text-primary">{board.title}</h1>
             </div>
 
             <BoardToolbar
@@ -247,11 +247,7 @@ export default function BoardPage({ params }: { params: Promise<{ id: string }> 
       <main
         className="relative overflow-hidden"
         style={{
-          height: 'calc(100vh - 3.5rem)',
-          backgroundImage: 'url(/corkboard.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
+          height: 'calc(100vh - 4rem)',
         }}
       >
         <div

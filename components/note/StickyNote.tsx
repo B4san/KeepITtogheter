@@ -169,23 +169,22 @@ export default function StickyNote({
   return (
     <div
       data-note-id={note.id}
-      className={`absolute rounded-lg transition-shadow ${
-        isSelected ? 'ring-2 ring-blue-500 shadow-xl' : 'shadow-lg'
-      } ${isDragging ? 'cursor-grabbing shadow-2xl' : 'cursor-grab'}`}
+      className={`absolute rounded-2xl transition-all duration-200 backdrop-blur-md border border-white/40 dark:border-white/10 ${
+        isSelected ? 'ring-2 ring-primary shadow-xl scale-[1.02]' : 'shadow-sm'
+      } ${isDragging ? 'cursor-grabbing shadow-2xl scale-[1.05] z-50' : 'cursor-grab hover:shadow-md'}`}
       style={{
         left: isDragging ? tempPosition.x : note.x,
         top: isDragging ? tempPosition.y : note.y,
         width: isResizing ? tempSize.width : note.width,
         height: isResizing ? tempSize.height : note.height,
-        backgroundColor: note.color,
-        boxShadow: '4px 4px 8px rgba(0,0,0,0.3), 2px 2px 4px rgba(0,0,0,0.2)',
+        backgroundColor: `${note.color}99`, // Add 60% opacity (99 in hex is approx 60%)
       }}
       onMouseDown={handleMouseDown}
       onDoubleClick={handleDoubleClick}
     >
-      <div className="h-full flex flex-col p-4">
+      <div className="h-full flex flex-col p-5">
         {note.title && (
-          <h3 className="font-semibold mb-2 text-sm truncate">{note.title}</h3>
+          <h3 className="font-semibold mb-2 text-sm tracking-tight text-foreground/80 truncate">{note.title}</h3>
         )}
         
         {isEditing ? (
@@ -195,14 +194,14 @@ export default function StickyNote({
             onChange={(e) => handleContentChange(e.target.value)}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
-            className="flex-1 w-full resize-none bg-transparent border-none outline-none text-sm"
+            className="flex-1 w-full resize-none bg-transparent border-none outline-none text-sm placeholder:text-foreground/40 font-medium"
             placeholder="Escribe tu nota aquí..."
             style={{ color: 'inherit' }}
           />
         ) : (
-          <div className="flex-1 overflow-auto text-sm whitespace-pre-wrap break-words">
+          <div className="flex-1 overflow-auto text-sm whitespace-pre-wrap break-words font-medium text-foreground/90">
             {content || (
-              <span className="text-gray-400 italic">
+              <span className="opacity-40 italic font-normal">
                 Doble clic para editar
               </span>
             )}
@@ -211,8 +210,8 @@ export default function StickyNote({
 
         {!isEditing && (
           <>
-            <div className="flex justify-between items-center mt-2 pt-2 border-t border-gray-300/30">
-              <div className="text-xs text-gray-600">
+            <div className="flex justify-between items-center mt-2 pt-2 border-t border-black/5 dark:border-white/5">
+              <div className="text-[10px] font-semibold uppercase tracking-wider opacity-60">
                 {(note as any).author?.name || 'Usuario'}
               </div>
               {!note.isLocked && (
@@ -221,25 +220,25 @@ export default function StickyNote({
                     e.stopPropagation()
                     onDelete()
                   }}
-                  className="text-xs text-red-600 hover:text-red-800"
+                  className="p-1.5 rounded-full hover:bg-red-500/10 transition-colors group"
                   title="Eliminar (Del)"
                 >
-                  🗑️
+                  <span className="text-xs opacity-40 group-hover:opacity-100 transition-opacity">🗑️</span>
                 </button>
               )}
             </div>
 
             {note.isLocked && (
-              <div className="absolute top-2 right-2">
-                <span title="Nota bloqueada">🔒</span>
+              <div className="absolute top-3 right-3">
+                <span title="Nota bloqueada" className="text-sm">🔒</span>
               </div>
             )}
 
             <div
-              className="absolute bottom-1 right-1 w-4 h-4 cursor-se-resize opacity-50 hover:opacity-100"
+              className="absolute bottom-2 right-2 w-3 h-3 cursor-se-resize opacity-20 hover:opacity-100 transition-opacity"
               onMouseDown={handleResizeStart}
               style={{
-                background: 'linear-gradient(135deg, transparent 40%, currentColor 40%)',
+                background: 'linear-gradient(135deg, transparent 50%, currentColor 50%)',
               }}
             />
           </>

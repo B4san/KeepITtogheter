@@ -21,21 +21,21 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg shadow-xl w-full max-w-md max-h-[90vh] flex flex-col"
+        className="glass-card w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 border-b">
-          <h2 className="text-2xl font-bold">{title}</h2>
+        <div className="p-6 border-b border-white/20 dark:border-white/10">
+          <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
         </div>
 
         <div className="p-6 overflow-auto flex-1">{children}</div>
 
         {footer && (
-          <div className="p-4 border-t bg-gray-50 flex justify-end gap-2">
+          <div className="p-4 border-t border-white/20 dark:border-white/10 bg-white/30 dark:bg-black/20 backdrop-blur-md flex justify-end gap-2">
             {footer}
           </div>
         )}

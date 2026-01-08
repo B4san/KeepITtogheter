@@ -11,12 +11,17 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        primary: {
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
+        },
+        accent: "var(--accent)",
         note: {
-          yellow: "#FFF9C4",
-          pink: "#FCE4EC",
-          green: "#C8E6C9",
-          blue: "#BBDEFB",
-          purple: "#E1BEE7",
+          green: "#E8F5E9",
+          mint: "#F1F8E9",
+          sage: "#DCEDC8",
+          leaf: "#C8E6C9",
+          emerald: "#A5D6A7",
           gray: "#F5F5F5",
         },
       },

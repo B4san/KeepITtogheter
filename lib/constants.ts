@@ -1,10 +1,10 @@
 export const NOTE_COLORS = [
-  { name: 'Amarillo', value: '#FFF9C4', text: '#000000' },
-  { name: 'Rosa', value: '#FCE4EC', text: '#000000' },
-  { name: 'Verde', value: '#C8E6C9', text: '#000000' },
-  { name: 'Azul', value: '#BBDEFB', text: '#000000' },
-  { name: 'Violeta', value: '#E1BEE7', text: '#000000' },
-  { name: 'Gris', value: '#F5F5F5', text: '#000000' },
+  { name: 'Menta', value: '#F1F8E9', text: '#2d5a3f' },
+  { name: 'Sabio', value: '#DCEDC8', text: '#2d5a3f' },
+  { name: 'Verde', value: '#C8E6C9', text: '#1b5e20' },
+  { name: 'Esmeralda', value: '#A5D6A7', text: '#1b5e20' },
+  { name: 'Bosque', value: '#E8F5E9', text: '#2e7d32' },
+  { name: 'Minimal', value: '#ffffff', text: '#1c2b21' },
 ] as const
 
 export const BOARD_BACKGROUNDS = [
